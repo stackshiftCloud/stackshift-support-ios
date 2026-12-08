@@ -1,6 +1,6 @@
 #if os(iOS)
   import AVFoundation
-  import CallKit
+  @preconcurrency import CallKit
   import PushKit
   import UIKit
   import WebRTC

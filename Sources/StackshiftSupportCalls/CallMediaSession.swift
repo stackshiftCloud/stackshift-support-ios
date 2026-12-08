@@ -88,8 +88,8 @@
       return AsyncStream { continuation in
         listeners[id] = continuation
         if let lastState { continuation.yield(.connection(lastState)) }
-        continuation.onTermination = { _ in
-          Task { @MainActor [weak self] in self?.listeners.removeValue(forKey: id) }
+        continuation.onTermination = { [weak self] _ in
+          Task { @MainActor in self?.listeners.removeValue(forKey: id) }
         }
       }
     }
