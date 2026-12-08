@@ -10,9 +10,12 @@ Swift Package Manager: add `https://github.com/stackshiftCloud/stackshift-suppor
 .package(url: "https://github.com/stackshiftCloud/stackshift-support-ios.git", from: "0.1.0")
 ```
 
-CocoaPods:
+CocoaPods: the pods are served from the StackShift spec repo, so add it to the top of your Podfile next to the CocoaPods CDN.
 
 ```ruby
+source 'https://github.com/stackshiftCloud/stackshift-podspecs.git'
+source 'https://cdn.cocoapods.org/'
+
 pod 'StackshiftSupport', '~> 0.1.0'
 pod 'StackshiftSupportCalls', '~> 0.1.0'
 ```
